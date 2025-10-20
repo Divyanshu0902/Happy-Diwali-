@@ -64,3 +64,44 @@ body {
   height: 100%;
   z-index: 1;
 }
+
+#playSound {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20; /* on top of canvas & hero */
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #ff5722;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255,87,34,0.8);
+  transition: all 0.2s ease;
+}
+
+#playSound:hover {
+  transform: translateX(-50%) scale(1.05);
+  box-shadow: 0 0 15px rgba(255,87,34,1);
+}
+
+/* Tablet screens */
+@media (max-width: 768px) {
+  #playSound {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    bottom: 15px;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+  #playSound {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    bottom: 10px;
+  }
+}
