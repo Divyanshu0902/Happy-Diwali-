@@ -6,107 +6,91 @@
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(180deg, #fff3e0, #ffe0b2);
-  color: #333;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-}
-
-/* ---------------- Hero Section ---------------- */
-.hero {
-  text-align: center;
-  padding: 40px 20px;
+  font-family: 'Cinzel', serif; /* Cinematic style */
+  background: #0a0a0a;
+  color: #fff;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
   position: relative;
 }
 
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  padding: 20px;
+  height: 100vh;
+}
+
 .greeting {
-  font-size: 3rem;
-  font-family: 'Georgia', serif;
-  color: #ff6f00;
+  font-size: 4rem;
+  letter-spacing: 2px;
+  color: #ffeb3b;
+  text-shadow: 0 0 20px #ffeb3b, 0 0 40px #ff5722, 0 0 60px #ff9800;
   margin-bottom: 20px;
   animation: glow 2s ease-in-out infinite alternate;
 }
 
 .message {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
+  color: #fff;
   margin-bottom: 30px;
-  color: #555;
+  max-width: 600px;
   line-height: 1.5;
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
 }
 
 .cta {
   display: inline-block;
-  padding: 10px 25px;
-  font-size: 1rem;
-  background: #ff6f00;
-  color: white;
-  border-radius: 25px;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #ff6f00, #ffab00);
+  color: #0a0a0a;
+  font-weight: bold;
   text-decoration: none;
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255,171,0,0.5);
 }
 
 .cta:hover {
-  background: #ffa000;
-  transform: translateY(-2px);
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255,171,0,0.8);
 }
 
-/* ---------------- Lantern Animations ---------------- */
-.lanterns {
-  position: absolute;
-  top: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-around;
-  pointer-events: none;
-}
-
-.lantern {
-  width: 15px;
-  height: 30px;
-  background: #ff6f00;
-  border-radius: 50% 50% 10% 10%;
-  animation: float 4s ease-in-out infinite;
-}
-
-.lantern:nth-child(2) {
-  animation-delay: 1s;
-}
-.lantern:nth-child(3) {
-  animation-delay: 2s;
-}
-
-/* ---------------- Animations ---------------- */
+/* Glow animation for text */
 @keyframes glow {
-  0% { text-shadow: 0 0 5px #ff6f00, 0 0 10px #ff6f00; }
-  100% { text-shadow: 0 0 20px #ff8f00, 0 0 30px #ff8f00; }
+  0% { text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ff5722; }
+  50% { text-shadow: 0 0 20px #ffeb3b, 0 0 40px #ff5722; }
+  100% { text-shadow: 0 0 30px #ffeb3b, 0 0 60px #ff5722; }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(15px); }
-}
-
-/* ---------------- Responsive ---------------- */
+/* Responsive for mobile */
 @media (max-width: 768px) {
   .greeting {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
   }
-
   .message {
     font-size: 1rem;
-    margin-bottom: 20px;
+    max-width: 90%;
   }
-
   .cta {
-    padding: 8px 20px;
-    font-size: 0.9rem;
+    padding: 10px 30px;
+    font-size: 1rem;
   }
+}
 
-  .lantern {
-    width: 10px;
-    height: 20px;
-  }
+/* Canvas full screen */
+#fireworks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
