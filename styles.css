@@ -1,0 +1,112 @@
+/* ---------------- Global Reset ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #fff3e0, #ffe0b2);
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ---------------- Hero Section ---------------- */
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.greeting {
+  font-size: 3rem;
+  font-family: 'Georgia', serif;
+  color: #ff6f00;
+  margin-bottom: 20px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.message {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.cta {
+  display: inline-block;
+  padding: 10px 25px;
+  font-size: 1rem;
+  background: #ff6f00;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.cta:hover {
+  background: #ffa000;
+  transform: translateY(-2px);
+}
+
+/* ---------------- Lantern Animations ---------------- */
+.lanterns {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.lantern {
+  width: 15px;
+  height: 30px;
+  background: #ff6f00;
+  border-radius: 50% 50% 10% 10%;
+  animation: float 4s ease-in-out infinite;
+}
+
+.lantern:nth-child(2) {
+  animation-delay: 1s;
+}
+.lantern:nth-child(3) {
+  animation-delay: 2s;
+}
+
+/* ---------------- Animations ---------------- */
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #ff6f00, 0 0 10px #ff6f00; }
+  100% { text-shadow: 0 0 20px #ff8f00, 0 0 30px #ff8f00; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(15px); }
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 768px) {
+  .greeting {
+    font-size: 2.2rem;
+  }
+
+  .message {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .cta {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+  }
+
+  .lantern {
+    width: 10px;
+    height: 20px;
+  }
+}
