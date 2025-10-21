@@ -1,36 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Happy Diwali</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Diwali 🎆</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-  <!-- Landing screen -->
-  <div id="landing" class="landing-screen">
-    <img id="firecracker" src="images/firecracker.png" alt="Firecracker" />
-    <div class="burst-caption">💥 Burst Me 🎇</div>
+  <div id="landing">
+    <img id="firecracker" src="images/firecracker.png" alt="Firecracker">
+    <p id="burst-text">💥 Burst Me 💥</p>
   </div>
 
-  <!-- Fireworks canvas -->
+  <div id="greeting" class="hidden">
+    <h1 id="diwali-text"> Happy Diwali ✨ <br> 💖🎇🪔💖</h1>
+    <p id="greeting-text">
+      May this sparkling festival brighten your life with happiness, prosperity, and endless joy. 
+    </p>
+    <p id="from-text">— from Divyanshu 😊</p>
+  </div>
+
   <canvas id="fireworks"></canvas>
-
-  <!-- Main greeting -->
-  <main id="main-content" class="hero hidden">
-    <div class="content">
-      <h1 class="greeting hidden">✨ Happy Diwali ✨</h1>
-      <h2 class="emojis hidden">😊💖💖🪔</h2>
-      <p class="message hidden">Wishing you a sparkling festival full of joy, lights, and prosperity.</p>
-      <h3 class="from hidden">~~ from <b style="color:aqua">Divyanshu.😁😁</b></h3>
-    </div>
-  </main>
-
-  <!-- Sounds -->
-  <audio id="burst-click" src="sounds/burst.mp3" preload="auto"></audio>
-  <audio id="rocket-sound" src="sounds/rocket.mp3" preload="auto"></audio>
-  <audio id="mix-sound" src="sounds/fireworks-mix.mp3" preload="auto" loop></audio>
 
   <script src="fireworks.js"></script>
   <script src="script.js"></script>

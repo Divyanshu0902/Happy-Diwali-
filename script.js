@@ -1,82 +1,59 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const firecracker = document.getElementById('firecracker');
-  const landing = document.getElementById('landing');
-  const caption = document.querySelector('.burst-caption');
-  const canvas = document.getElementById('fireworks');
-  const main = document.getElementById('main-content');
+const firecracker = document.getElementById('firecracker');
+const burstText = document.getElementById('burst-text');
+const landing = document.getElementById('landing');
+const greeting = document.getElementById('greeting');
+const diwaliText = document.getElementById('diwali-text');
+const greetingText = document.getElementById('greeting-text');
+const fromText = document.getElementById('from-text');
 
-  const burstClick = document.getElementById('burst-click');
-  const rocket = document.getElementById('rocket-sound');
-  const mix = document.getElementById('mix-sound');
+const rocketSound = new Audio('sounds/rocket.mp3');
+const burstSound = new Audio('sounds/burst.mp3');
+const fireworksMix = new Audio('sounds/fireworks-mix.mp3');
+fireworksMix.loop = true;
 
-  burstClick.volume = 0.9;
-  rocket.volume = 0.5;
-  mix.volume = 0.45;
+firecracker.addEventListener('click', () => {
+  // Disable repeated clicks
+  firecracker.style.pointerEvents = 'none';
+  burstText.style.opacity = '0.3';
 
-  canvas.style.display = 'none';
+  // Play initial rocket + burst sound combo
+  rocketSound.play();
+  setTimeout(() => burstSound.play(), 600);
 
-  firecracker.addEventListener('click', () => {
-    firecracker.style.pointerEvents = 'none';
-    caption.style.pointerEvents = 'none';
-
-    burstClick.currentTime = 0;
-    burstClick.play();
-
-    firecracker.style.animation = 'none';
-    firecracker.style.transition = 'transform 1.2s ease, opacity 1.2s ease';
-    firecracker.style.transform = 'scale(1.35)';
+  // Burst animation
+  firecracker.style.animation = 'none';
+  firecracker.style.transform = 'scale(1.2)';
+  firecracker.style.transition = 'transform 0.4s ease';
+  setTimeout(() => {
     firecracker.style.opacity = '0';
+    burstText.style.opacity = '0';
+  }, 800);
 
-    const START_FADE_MS = 1400;
-    const SHOW_MAIN_MS = 2600;
-    const SOUNDS_START_MS = 2800;
-    const TEXT_GAP_MS = 1400;
+  // After small pause → start greeting + fireworks + ambient sound
+  setTimeout(() => {
+    landing.style.display = 'none';
+    greeting.classList.add('visible');
+    fireworksMix.play();
+    startFireworks();
 
-    setTimeout(() => landing.classList.add('landing-fade'), START_FADE_MS);
-
-    setTimeout(() => {
-      landing.style.display = 'none';
-      main.classList.remove('hidden');
-    }, SHOW_MAIN_MS);
-
-    setTimeout(() => {
-      rocket.currentTime = 0;
-      rocket.play();
-      setTimeout(() => burstClick.play(), 700);
-      setTimeout(() => mix.play(), 1500);
-    }, SOUNDS_START_MS);
+    // Animate greeting text
+    diwaliText.style.opacity = '1';
+    greetingText.style.opacity = '1';
 
     setTimeout(() => {
-      if (typeof startFireworks === 'function') startFireworks();
-    }, SOUNDS_START_MS + 1000);
+      typeWriter(fromText, "— From Divyanshu 💛", 100);
+    }, 3500);
 
-    // Animate greeting text letter-by-letter
-    setTimeout(() => {
-      const greeting = document.querySelector('.greeting');
-      const text = greeting.textContent;
-      greeting.textContent = ''; // clear original
-      greeting.classList.remove('hidden');
-
-      // Create spans for each letter
-      text.split('').forEach((ch, i) => {
-        const span = document.createElement('span');
-        span.classList.add('letter');
-        span.textContent = ch;
-        span.style.animationDelay = `${i * 0.15}s`;
-        greeting.appendChild(span);
-      });
-
-      greeting.classList.add('show');
-
-      // Then show the rest sequentially
-      const e = document.querySelector('.emojis');
-      const m = document.querySelector('.message');
-      const f = document.querySelector('.from');
-
-      setTimeout(() => { e.classList.remove('hidden'); e.classList.add('show'); }, text.length * 150 + TEXT_GAP_MS);
-      setTimeout(() => { m.classList.remove('hidden'); m.classList.add('show'); }, text.length * 150 + TEXT_GAP_MS * 2);
-      setTimeout(() => { f.classList.remove('hidden'); f.classList.add('show'); }, text.length * 150 + TEXT_GAP_MS * 3);
-
-    }, SHOW_MAIN_MS + 400);
-  });
+  }, 2200);
 });
+
+function typeWriter(element, text, delay) {
+  element.textContent = '';
+  element.style.opacity = '1';
+  let i = 0;
+  const interval = setInterval(() => {
+    element.textContent += text.charAt(i);
+    i++;
+    if (i === text.length) clearInterval(interval);
+  }, delay);
+}
