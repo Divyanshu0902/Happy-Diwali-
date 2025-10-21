@@ -1,81 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Happy Diwali</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
   <!-- Landing screen -->
   <div id="landing" class="landing-screen">
-    <img src="images/firecracker.png" alt="Firecracker" id="firecracker-img" />
-    <p class="burst-caption">💥 Burst Me 🎇</p>
+    <img id="firecracker" src="images/firecracker.png" alt="Firecracker" />
+    <div class="burst-caption">💥 Burst Me 🎇</div>
   </div>
 
   <!-- Fireworks canvas -->
   <canvas id="fireworks"></canvas>
 
-  <!-- Greeting page -->
-  <main class="hero" id="main-content">
+  <!-- Main greeting -->
+  <main id="main-content" class="hero hidden">
     <div class="content">
-      <h1 class="greeting">✨ Happy Diwali ✨</h1>
-      <h2 class="emojis">😊💖💖🪔</h2>
-      <p class="message">Wishing you a sparkling festival full of joy, lights, and prosperity.</p>
-      <h3 class="from">~~ from <b style="color:aqua">Divyanshu.😁😁</b></h3>
+      <h1 class="greeting hidden">✨ Happy Diwali ✨</h1>
+      <h2 class="emojis hidden">😊💖💖🪔</h2>
+      <p class="message hidden">Wishing you a sparkling festival full of joy, lights, and prosperity.</p>
+      <h3 class="from hidden">~~ from <b style="color:aqua">Divyanshu.😁😁</b></h3>
     </div>
   </main>
 
   <!-- Sounds -->
-  <audio id="burst-sound" src="sounds/burst.mp3" preload="auto"></audio>
+  <audio id="burst-click" src="sounds/burst.mp3" preload="auto"></audio>
   <audio id="rocket-sound" src="sounds/rocket.mp3" preload="auto"></audio>
-  <audio id="fireworks-sound" src="sounds/fireworks-mix.mp3" preload="auto" loop></audio>
+  <audio id="mix-sound" src="sounds/fireworks-mix.mp3" preload="auto" loop></audio>
 
   <script src="fireworks.js"></script>
-  <script>
-    const landing = document.getElementById("landing");
-    const firecracker = document.getElementById("firecracker-img");
-    const caption = document.querySelector(".burst-caption");
-    const mainContent = document.getElementById("main-content");
-    const burstSound = document.getElementById("burst-sound");
-    const rocketSound = document.getElementById("rocket-sound");
-    const fireworksSound = document.getElementById("fireworks-sound");
-    const fireworksCanvas = document.getElementById("fireworks");
-
-    // Hide main content initially
-    mainContent.style.display = "none";
-    fireworksCanvas.style.display = "none";
-
-    firecracker.addEventListener("click", () => {
-      firecracker.classList.add("burst-animation");
-      burstSound.currentTime = 0;
-      burstSound.play();
-
-      // small delay before showing fireworks
-      setTimeout(() => {
-        landing.classList.add("fade-out");
-        setTimeout(() => {
-          landing.style.display = "none";
-          fireworksCanvas.style.display = "block";
-          mainContent.style.display = "flex";
-
-          // trigger text animations
-          document.querySelector(".greeting").classList.add("fade-in");
-          setTimeout(() => document.querySelector(".emojis").classList.add("fade-in"), 800);
-          setTimeout(() => document.querySelector(".message").classList.add("fade-in"), 1600);
-          setTimeout(() => document.querySelector(".from").classList.add("fade-in"), 2400);
-
-          // play sounds after short delay
-          setTimeout(() => {
-            rocketSound.currentTime = 0;
-            fireworksSound.currentTime = 0;
-            rocketSound.play();
-            fireworksSound.play();
-          }, 1500);
-
-        }, 600);
-      }, 1200);
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
