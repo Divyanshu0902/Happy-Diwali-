@@ -97,12 +97,28 @@ html,body {
   transition:opacity 2s ease, transform 2s ease;
 }
 
+/* Greeting text */
 .greeting {
   font-size:3.6rem;
   color:#ffeb3b;
   text-shadow:0 0 20px #ffeb3b,0 0 40px #ff5722;
   margin-bottom:12px;
 }
+
+/* Letter animation */
+.letter {
+  opacity:0;
+  display:inline-block;
+  transform:translateY(30px);
+  animation:letterFade 0.4s forwards;
+}
+@keyframes letterFade {
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
 .emojis {font-size:2.2rem;margin-bottom:14px;}
 .message {font-size:1.25rem;max-width:700px;margin:0 auto 14px;color:#f2f2f2;}
 .from {font-size:1.1rem;color:#aaf0ff;}

@@ -50,24 +50,33 @@ document.addEventListener('DOMContentLoaded', () => {
       if (typeof startFireworks === 'function') startFireworks();
     }, SOUNDS_START_MS + 1000);
 
-    // Animate text visibility
+    // Animate greeting text letter-by-letter
     setTimeout(() => {
-      const g = document.querySelector('.greeting');
+      const greeting = document.querySelector('.greeting');
+      const text = greeting.textContent;
+      greeting.textContent = ''; // clear original
+      greeting.classList.remove('hidden');
+
+      // Create spans for each letter
+      text.split('').forEach((ch, i) => {
+        const span = document.createElement('span');
+        span.classList.add('letter');
+        span.textContent = ch;
+        span.style.animationDelay = `${i * 0.15}s`;
+        greeting.appendChild(span);
+      });
+
+      greeting.classList.add('show');
+
+      // Then show the rest sequentially
       const e = document.querySelector('.emojis');
       const m = document.querySelector('.message');
       const f = document.querySelector('.from');
 
-      [g, e, m, f].forEach(el => {
-        el.style.display = 'block';
-      });
+      setTimeout(() => { e.classList.remove('hidden'); e.classList.add('show'); }, text.length * 150 + TEXT_GAP_MS);
+      setTimeout(() => { m.classList.remove('hidden'); m.classList.add('show'); }, text.length * 150 + TEXT_GAP_MS * 2);
+      setTimeout(() => { f.classList.remove('hidden'); f.classList.add('show'); }, text.length * 150 + TEXT_GAP_MS * 3);
 
-      // use forced reflow before class toggle to ensure transitions trigger
-      const forceReflow = el => void el.offsetWidth;
-
-      g.classList.remove('hidden'); forceReflow(g); g.classList.add('show');
-      setTimeout(() => { e.classList.remove('hidden'); forceReflow(e); e.classList.add('show'); }, TEXT_GAP_MS);
-      setTimeout(() => { m.classList.remove('hidden'); forceReflow(m); m.classList.add('show'); }, TEXT_GAP_MS*2);
-      setTimeout(() => { f.classList.remove('hidden'); forceReflow(f); f.classList.add('show'); }, TEXT_GAP_MS*3);
     }, SHOW_MAIN_MS + 400);
   });
 });
